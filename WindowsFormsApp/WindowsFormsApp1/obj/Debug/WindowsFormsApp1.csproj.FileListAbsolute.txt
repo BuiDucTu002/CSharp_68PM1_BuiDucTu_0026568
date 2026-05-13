@@ -1,0 +1,10 @@
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\bin\Debug\WindowsFormsApp1.exe.config
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\bin\Debug\WindowsFormsApp1.exe
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\bin\Debug\WindowsFormsApp1.pdb
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.csproj.AssemblyReference.cache
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.Form1.resources
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.Properties.Resources.resources
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.csproj.GenerateResource.cache
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.csproj.CoreCompileInputs.cache
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.exe
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.pdb
