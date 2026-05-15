@@ -31,9 +31,12 @@ namespace WindowsFormsApp1
         {
             string username = textBox1.Text;
             string password = textBox2.Text;
-            if (username == "0026568@st.huce.edu.vn" && password == "0026568")
+            if (username == "0026568@st.huce.edu.vn" && password == "0026568" || username == "123" && password == "123")
             {
                 MessageBox.Show("Login successful!");
+                HOME_quanlysv hom_quanlysv = new HOME_quanlysv();
+                hom_quanlysv.Show();
+                this.Hide();
             }
             else
             {

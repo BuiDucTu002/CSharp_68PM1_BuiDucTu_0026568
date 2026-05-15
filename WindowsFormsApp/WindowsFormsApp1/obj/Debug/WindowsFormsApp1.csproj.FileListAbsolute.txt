@@ -8,3 +8,7 @@ D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\Wind
 D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.csproj.CoreCompileInputs.cache
 D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.exe
 D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.pdb
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.HOME_quanlysv.resources
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.Form3.resources
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.UserControl1.resources
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.UserControl2.resources
