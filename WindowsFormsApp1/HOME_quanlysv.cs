@@ -12,6 +12,8 @@ namespace WindowsFormsApp1
 {
     public partial class HOME_quanlysv : Form
     {
+        private const bool V = true;
+
         private void addUserControl(UserControl userControl)
         {
             userControl.Dock = DockStyle.Fill;
@@ -54,7 +56,7 @@ namespace WindowsFormsApp1
 
         private void label8_Click(object sender, EventArgs e)
         {
-            UserControl2 uc = new UserControl2();
+            ucQuanlySv uc = new ucQuanlySv();
             addUserControl(uc);
         }
 
@@ -80,8 +82,7 @@ namespace WindowsFormsApp1
 
         private void label_quanlylop_Click(object sender, EventArgs e)
         {
-            UserControl1 uc = new UserControl1();
-            addUserControl(uc);
+           
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -95,7 +96,7 @@ namespace WindowsFormsApp1
 
             if (result == DialogResult.Yes)
             {
-                Form1 frmLogin = new Form1();
+                login frmLogin = new login();
                 frmLogin.Show();
 
                 this.Close();
@@ -109,6 +110,34 @@ namespace WindowsFormsApp1
         private void label3_Click_1(object sender, EventArgs e)
         {
 
+        }
+
+        private void HOME_quanlysv_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void quảnLýSinhViênToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void quảnLýSinhViênToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            ucQuanlySv uc = new ucQuanlySv();
+            addUserControl(uc);
+        }
+
+        private void quảnLýLớpHọcToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+  
+            ucQuanlylop uc = new ucQuanlylop();
+            addUserControl(uc);
         }
     }
 }

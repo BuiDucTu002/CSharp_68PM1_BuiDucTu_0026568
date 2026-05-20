@@ -1,12 +1,166 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\CSharp_68PM1_BuiDucTu_0026568\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|d:\\csharp_68pm1_buiductu_0026568\\windowsformsapp1\\home_quanlysv.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\home_quanlysv.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|D:\\CSharp_68PM1_BuiDucTu_0026568\\windowsformsapp1\\home_quanlysv.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\home_quanlysv.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|D:\\CSharp_68PM1_BuiDucTu_0026568\\windowsformsapp1\\ucquanlysv.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\ucquanlysv.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|D:\\CSharp_68PM1_BuiDucTu_0026568\\windowsformsapp1\\ucquanlylop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\ucquanlylop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|d:\\csharp_68pm1_buiductu_0026568\\windowsformsapp1\\ucquanlylop.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\ucquanlylop.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|d:\\csharp_68pm1_buiductu_0026568\\windowsformsapp1\\home_quanlysv.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\home_quanlysv.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|D:\\CSharp_68PM1_BuiDucTu_0026568\\windowsformsapp1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|D:\\CSharp_68PM1_BuiDucTu_0026568\\windowsformsapp1\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|D:\\CSharp_68PM1_BuiDucTu_0026568\\windowsformsapp1\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C649D1C-AFD0-4BF3-A235-5FF029388384}|WindowsFormsApp1\\WindowsFormsApp1.csproj|solutionrelative:windowsformsapp1\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "login.cs [Design]",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\login.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\login.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\login.cs [Design]",
+              "RelativeToolTip": "WindowsFormsApp1\\login.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T03:29:54.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HOME_quanlysv.cs [Design]",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\HOME_quanlysv.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\HOME_quanlysv.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\HOME_quanlysv.cs [Design]",
+              "RelativeToolTip": "WindowsFormsApp1\\HOME_quanlysv.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T03:27:21.636Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ucQuanlylop.cs [Design]",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\ucQuanlylop.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\ucQuanlylop.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\ucQuanlylop.cs [Design]",
+              "RelativeToolTip": "WindowsFormsApp1\\ucQuanlylop.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T03:14:17.933Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ucQuanlySv.cs [Design]",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\ucQuanlySv.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\ucQuanlySv.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\ucQuanlySv.cs [Design]",
+              "RelativeToolTip": "WindowsFormsApp1\\ucQuanlySv.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:34:43.049Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HOME_quanlysv.cs",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\HOME_quanlysv.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\HOME_quanlysv.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\HOME_quanlysv.cs",
+              "RelativeToolTip": "WindowsFormsApp1\\HOME_quanlysv.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAEwH4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T03:08:35.113Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ucQuanlylop.Designer.cs",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\ucQuanlylop.Designer.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\ucQuanlylop.Designer.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\ucQuanlylop.Designer.cs",
+              "RelativeToolTip": "WindowsFormsApp1\\ucQuanlylop.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:43:53.262Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\Program.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\Program.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\Program.cs",
+              "RelativeToolTip": "WindowsFormsApp1\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:33:09.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HOME_quanlysv.Designer.cs",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\HOME_quanlysv.Designer.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\HOME_quanlysv.Designer.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\HOME_quanlysv.Designer.cs",
+              "RelativeToolTip": "WindowsFormsApp1\\HOME_quanlysv.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T15:41:37.912Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "login.cs",
+              "DocumentMoniker": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\login.cs",
+              "RelativeDocumentMoniker": "WindowsFormsApp1\\login.cs",
+              "ToolTip": "D:\\CSharp_68PM1_BuiDucTu_0026568\\WindowsFormsApp1\\login.cs",
+              "RelativeToolTip": "WindowsFormsApp1\\login.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAhwC8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T04:00:09.679Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -10,14 +10,14 @@ using System.Windows.Forms;
 
 namespace WindowsFormsApp1
 {
-    public partial class UserControl2 : UserControl
+    public partial class ucQuanlylop : UserControl
     {
-        public UserControl2()
+        public ucQuanlylop()
         {
             InitializeComponent();
         }
 
-        private void btn_timkiem_Click(object sender, EventArgs e)
+        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
