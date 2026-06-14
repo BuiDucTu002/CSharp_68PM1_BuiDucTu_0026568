@@ -75,5 +75,35 @@ namespace WindowsFormsApp1
                 return cmd.ExecuteNonQuery();
             }
         }
+
+        public static int ExecuteScalarInt(string sql)
+        {
+            using (var conn = new SqlConnection(GetConnectionString()))
+            using (var cmd = new SqlCommand(sql, conn))
+            {
+                conn.Open();
+                var o = cmd.ExecuteScalar();
+                if (o == null || o == DBNull.Value) return 0;
+                return Convert.ToInt32(o);
+            }
+        }
+
+        public static int ExecuteNonQuery(string sql, System.Collections.Generic.Dictionary<string, object> parameters)
+        {
+            using (var conn = new SqlConnection(GetConnectionString()))
+            using (var cmd = new SqlCommand(sql, conn))
+            {
+                if (parameters != null)
+                {
+                    foreach (var kv in parameters)
+                    {
+                        cmd.Parameters.AddWithValue(kv.Key, kv.Value ?? DBNull.Value);
+                    }
+                }
+
+                conn.Open();
+                return cmd.ExecuteNonQuery();
+            }
+        }
     }
 }

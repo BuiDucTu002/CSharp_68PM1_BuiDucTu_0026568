@@ -104,14 +104,14 @@
             // quảnLýSinhViênToolStripMenuItem1
             // 
             this.quảnLýSinhViênToolStripMenuItem1.Name = "quảnLýSinhViênToolStripMenuItem1";
-            this.quảnLýSinhViênToolStripMenuItem1.Size = new System.Drawing.Size(198, 24);
+            this.quảnLýSinhViênToolStripMenuItem1.Size = new System.Drawing.Size(180, 24);
             this.quảnLýSinhViênToolStripMenuItem1.Text = "Quản lý sinh viên";
             this.quảnLýSinhViênToolStripMenuItem1.Click += new System.EventHandler(this.quảnLýSinhViênToolStripMenuItem1_Click);
             // 
             // quảnLýLớpHọcToolStripMenuItem
             // 
             this.quảnLýLớpHọcToolStripMenuItem.Name = "quảnLýLớpHọcToolStripMenuItem";
-            this.quảnLýLớpHọcToolStripMenuItem.Size = new System.Drawing.Size(198, 24);
+            this.quảnLýLớpHọcToolStripMenuItem.Size = new System.Drawing.Size(180, 24);
             this.quảnLýLớpHọcToolStripMenuItem.Text = "Quản lý lớp học";
             this.quảnLýLớpHọcToolStripMenuItem.Click += new System.EventHandler(this.quảnLýLớpHọcToolStripMenuItem_Click);
             // 
@@ -128,7 +128,7 @@
             // 
             this.đăngXuấtToolStripMenuItem.ForeColor = System.Drawing.Color.Red;
             this.đăngXuấtToolStripMenuItem.Name = "đăngXuấtToolStripMenuItem";
-            this.đăngXuấtToolStripMenuItem.Size = new System.Drawing.Size(198, 24);
+            this.đăngXuấtToolStripMenuItem.Size = new System.Drawing.Size(141, 24);
             this.đăngXuấtToolStripMenuItem.Text = "Đăng xuất";
             // 
             // panel5
@@ -345,7 +345,7 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(181, 22);
+            this.label1.Size = new System.Drawing.Size(189, 24);
             this.label1.TabIndex = 0;
             this.label1.Text = "Thông tin sinh viên";
             // 
@@ -368,6 +368,7 @@
             this.listView1.Size = new System.Drawing.Size(533, 308);
             this.listView1.TabIndex = 0;
             this.listView1.UseCompatibleStateImageBehavior = false;
+            this.listView1.SelectedIndexChanged += new System.EventHandler(this.listView1_SelectedIndexChanged_1);
             // 
             // label3
             // 
