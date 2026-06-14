@@ -26,6 +26,8 @@ namespace WindowsFormsApp1
             this.Load += ucQuanlySv_Load;
             this.listView1.SelectedIndexChanged += ListView1_SelectedIndexChanged;
             this.them.Click += Them_Click;
+            this.sua.Click += Sua_Click;
+            this.lam_moi.Click += Lam_moi_Click;
         }
 
         private void Them_Click(object sender, EventArgs e)
@@ -211,11 +213,74 @@ namespace WindowsFormsApp1
                     }
                 }
                 catch { lop.Text = lopValue; }
+
+                // When a row is selected, disable adding and prevent changing ID
+                try { this.them.Enabled = false; } catch { }
+                try { this.ma_sv.ReadOnly = true; } catch { }
+                try { this.sua.Enabled = true; } catch { }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi chọn sinh viên:\n" + ex.ToString());
             }
+        }
+
+        private void Sua_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var ma = ma_sv.Text.Trim();
+                var ten = ho_ten.Text.Trim();
+                var ns = ngay_sinh.Value.Date;
+                var gt = gioi_tinh.Text.Trim();
+                var malop = lop.SelectedValue != null ? lop.SelectedValue.ToString() : lop.Text.Trim();
+
+                if (string.IsNullOrEmpty(ma))
+                {
+                    MessageBox.Show("Chọn một sinh viên để sửa.");
+                    return;
+                }
+
+                var sql = "UPDATE SinhVien SET HoTen=@HoTen, NgaySinh=@NgaySinh, GioiTinh=@GioiTinh, Lop=@Lop, LopId=(SELECT Id FROM Lop WHERE MaLop=@Lop) WHERE MaSV=@MaSV";
+                var pars = new System.Collections.Generic.Dictionary<string, object>
+                {
+                    {"@MaSV", ma},
+                    {"@HoTen", ten},
+                    {"@NgaySinh", ns},
+                    {"@GioiTinh", string.IsNullOrEmpty(gt)? (object)DBNull.Value : gt},
+                    {"@Lop", string.IsNullOrEmpty(malop)? (object)DBNull.Value : malop}
+                };
+
+                var rows = DatabaseHelper.ExecuteNonQuery(sql, pars);
+                if (rows > 0)
+                {
+                    MessageBox.Show("Cập nhật sinh viên thành công.");
+                    LoadStudentsPage(_currentPage);
+                }
+                else
+                {
+                    MessageBox.Show("Cập nhật thất bại.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi cập nhật sinh viên:\n" + ex.ToString());
+            }
+        }
+
+        private void Lam_moi_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ma_sv.Text = string.Empty;
+                ho_ten.Text = string.Empty;
+                gioi_tinh.Text = string.Empty;
+                if (lop.Items.Count > 0) lop.SelectedIndex = -1;
+                ma_sv.ReadOnly = false;
+                them.Enabled = true;
+                sua.Enabled = false;
+            }
+            catch { }
         }
     }
 }
