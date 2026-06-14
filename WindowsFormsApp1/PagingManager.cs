@@ -16,6 +16,7 @@ namespace WindowsFormsApp1
 
         private Button _btnFirst, _btnPrev, _btnNext, _btnLast;
         private Label _lblPage;
+        private string _labelFormat;
         private int _currentPage = 1;
         private int _totalRows = 0;
         private int _totalPages = 1;
@@ -24,7 +25,8 @@ namespace WindowsFormsApp1
             Func<string, int, int, DataTable> dataQuery,
             Func<string, int> countQuery,
             int pageSize = 10,
-            Button btnFirst = null, Button btnPrev = null, Button btnNext = null, Button btnLast = null, Label lblPage = null)
+            Button btnFirst = null, Button btnPrev = null, Button btnNext = null, Button btnLast = null, Label lblPage = null,
+            string labelFormat = null)
         {
             _listView = listView ?? throw new ArgumentNullException(nameof(listView));
             _searchBox = searchBox; // may be null
@@ -38,6 +40,7 @@ namespace WindowsFormsApp1
             _btnNext = btnNext;
             _btnLast = btnLast;
             _lblPage = lblPage;
+            _labelFormat = string.IsNullOrEmpty(labelFormat) ? "Trang {0}/{1} | Tổng: {2} bản ghi" : labelFormat;
         }
 
         public void Initialize()
@@ -141,7 +144,8 @@ namespace WindowsFormsApp1
                     _listView.Items.Add(lvi);
                 }
 
-                _lblPage.Text = $"Trang {_currentPage}/{_totalPages} | Tổng: {_totalRows}";
+                if (_lblPage != null)
+                    _lblPage.Text = string.Format(_labelFormat ?? "Trang {0}/{1} | Tổng: {2} bản ghi", _currentPage, _totalPages, _totalRows);
 
                 _btnFirst.Enabled = _currentPage > 1;
                 _btnPrev.Enabled = _currentPage > 1;
@@ -155,5 +159,28 @@ namespace WindowsFormsApp1
         }
 
         public void Refresh() => LoadPage(_currentPage);
+
+        // Allow applying external controls after construction
+        public void ApplyExternalControls(Button btnFirst, Button btnPrev, Button btnNext, Button btnLast, Label lblPage, string labelFormat = null)
+        {
+            // detach previous handlers (best-effort)
+            try { if (_btnFirst != null) _btnFirst.Click -= (s, e) => { _currentPage = 1; LoadPage(_currentPage); }; } catch { }
+            // assign
+            _btnFirst = btnFirst ?? _btnFirst;
+            _btnPrev = btnPrev ?? _btnPrev;
+            _btnNext = btnNext ?? _btnNext;
+            _btnLast = btnLast ?? _btnLast;
+            _lblPage = lblPage ?? _lblPage;
+            if (!string.IsNullOrEmpty(labelFormat)) _labelFormat = labelFormat;
+
+            // wire events
+            if (_btnFirst != null) _btnFirst.Click += (s, e) => { _currentPage = 1; LoadPage(_currentPage); };
+            if (_btnPrev != null) _btnPrev.Click += (s, e) => { if (_currentPage > 1) { _currentPage--; LoadPage(_currentPage); } };
+            if (_btnNext != null) _btnNext.Click += (s, e) => { if (_currentPage < _totalPages) { _currentPage++; LoadPage(_currentPage); } };
+            if (_btnLast != null) _btnLast.Click += (s, e) => { _currentPage = _totalPages > 0 ? _totalPages : 1; LoadPage(_currentPage); };
+
+            // update display
+            LoadPage(_currentPage);
+        }
     }
 }
