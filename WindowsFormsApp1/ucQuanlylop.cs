@@ -262,5 +262,35 @@ namespace WindowsFormsApp1
             }
             catch { }
         }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string ma = null;
+                if (listView1.SelectedItems.Count > 0)
+                    ma = listView1.SelectedItems[0].SubItems.Count > 1 ? listView1.SelectedItems[0].SubItems[1].Text : null;
+                if (string.IsNullOrEmpty(ma))
+                    ma = textBox3.Text.Trim();
+
+                if (string.IsNullOrEmpty(ma))
+                {
+                    MessageBox.Show("Vui lòng chọn hoặc nhập Mã lớp để xem danh sách sinh viên.");
+                    return;
+                }
+
+                var sql = "SELECT MaSV, HoTen, NgaySinh, GioiTinh, Lop FROM SinhVien WHERE Lop = @MaLop ORDER BY MaSV";
+                var pars = new System.Collections.Generic.Dictionary<string, object> { { "@MaLop", ma } };
+                var dt = DatabaseHelper.GetDataTable(sql, pars);
+
+                var frm = new FormDssv();
+                frm.SetData(dt, $"DANH SÁCH SINH VIÊN LỚP {ma}");
+                frm.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi hiển thị danh sách sinh viên cho lớp:\n" + ex.ToString());
+            }
+        }
     }
 }

@@ -66,6 +66,26 @@ namespace WindowsFormsApp1
             }
         }
 
+        public static DataTable GetDataTable(string sql, System.Collections.Generic.Dictionary<string, object> parameters)
+        {
+            using (var conn = new SqlConnection(GetConnectionString()))
+            using (var cmd = new SqlCommand(sql, conn))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                if (parameters != null)
+                {
+                    foreach (var kv in parameters)
+                    {
+                        cmd.Parameters.AddWithValue(kv.Key, kv.Value ?? DBNull.Value);
+                    }
+                }
+
+                var dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
+        }
+
         public static int ExecuteNonQuery(string sql)
         {
             using (var conn = new SqlConnection(GetConnectionString()))

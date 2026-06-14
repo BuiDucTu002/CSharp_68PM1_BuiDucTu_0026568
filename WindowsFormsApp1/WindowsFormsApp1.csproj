@@ -150,6 +150,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DatabaseHelper.cs" />
+    <Compile Include="FormDssv.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDssv.Designer.cs">
+      <DependentUpon>FormDssv.cs</DependentUpon>
+    </Compile>
     <Compile Include="login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -177,6 +183,9 @@
     <Compile Include="ucQuanlySv.Designer.cs">
       <DependentUpon>ucQuanlySv.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="FormDssv.resx">
+      <DependentUpon>FormDssv.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="login.resx">
       <DependentUpon>login.cs</DependentUpon>
     </EmbeddedResource>

@@ -64,6 +64,7 @@
             this.ma_sv = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.XemDSSV = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -82,6 +83,7 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.XemDSSV);
             this.panel2.Controls.Add(this.textBox2);
             this.panel2.Controls.Add(this.label8);
             this.panel2.Controls.Add(this.textBox1);
@@ -211,7 +213,7 @@
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.Location = new System.Drawing.Point(4, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(128, 22);
+            this.label12.Size = new System.Drawing.Size(134, 24);
             this.label12.TabIndex = 0;
             this.label12.Text = "Thông tin lớp";
             // 
@@ -414,6 +416,18 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Thông tin sinh viên";
             // 
+            // XemDSSV
+            // 
+            this.XemDSSV.BackColor = System.Drawing.SystemColors.Highlight;
+            this.XemDSSV.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.XemDSSV.Location = new System.Drawing.Point(8, 246);
+            this.XemDSSV.Name = "XemDSSV";
+            this.XemDSSV.Size = new System.Drawing.Size(75, 23);
+            this.XemDSSV.TabIndex = 21;
+            this.XemDSSV.Text = "Xem";
+            this.XemDSSV.UseVisualStyleBackColor = false;
+            this.XemDSSV.Click += new System.EventHandler(this.button5_Click);
+            // 
             // ucQuanlylop
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -470,5 +484,6 @@
         private System.Windows.Forms.TextBox ma_sv;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button XemDSSV;
     }
 }

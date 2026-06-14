@@ -86,3 +86,4 @@ D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp1\bin\Debug\System.Text.Json.xml
 D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp1\bin\Debug\System.Threading.Channels.xml
 D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp1\bin\Debug\System.Threading.Tasks.Extensions.xml
 D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp1\obj\Debug\WindowsF.A1EEDF9B.Up2Date
+D:\CSharp_68PM1_BuiDucTu_0026568\WindowsFormsApp1\obj\Debug\WindowsFormsApp1.FormDssv.resources
