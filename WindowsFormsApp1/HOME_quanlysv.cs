@@ -13,11 +13,7 @@ namespace WindowsFormsApp1
     public partial class HOME_quanlysv : Form
     {
         private const bool V = true;
-        private int _pageSize = 10;
-        private int _currentPage = 1;
-        private int _totalRows = 0;
-        private int _totalPages = 0;
-        private string _currentSearch = string.Empty;
+        private PagingManager _pager;
 
         private void addUserControl(UserControl userControl)
         {
@@ -34,10 +30,7 @@ namespace WindowsFormsApp1
             InitializeComponent();
             this.Load += HOME_quanlysv_Load;
             this.btn_timkiem.Click += Btn_timkiem_Click;
-            this.btn_dautrang.Click += Btn_dautrang_Click;
-            this.btn_tang1.Click += Btn_tang1_Click;
-            this.btn_giam1.Click += Btn_giam1_Click;
-            this.btn_cuoitrang.Click += Btn_cuoitrang_Click;
+            // wire existing paging buttons into pager in Load
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -143,9 +136,27 @@ namespace WindowsFormsApp1
                 lop.ValueMember = "MaLop";
                 lop.DataSource = dtLop;
 
-                // initial load
-                _currentPage = 1;
-                LoadStudentsPage(_currentPage);
+                // setup pager using existing paging buttons and label11
+                _pager = new PagingManager(
+                    listView1,
+                    input_timkiem,
+                    null,
+                    (search, offset, pageSize) =>
+                    {
+                        string where = string.IsNullOrEmpty(search) ? "" : $"WHERE MaSV LIKE '%{search.Replace("'","''")}%' OR HoTen LIKE '%{search.Replace("'","''")}%' OR Lop LIKE '%{search.Replace("'","''")}%'";
+                        var sql = $"SELECT MaSV, HoTen, NgaySinh, GioiTinh, Lop FROM SinhVien {where} ORDER BY MaSV OFFSET {offset} ROWS FETCH NEXT {pageSize} ROWS ONLY";
+                        return DatabaseHelper.GetDataTable(sql);
+                    },
+                    (search) =>
+                    {
+                        string where = string.IsNullOrEmpty(search) ? "" : $"WHERE MaSV LIKE '%{search.Replace("'","''")}%' OR HoTen LIKE '%{search.Replace("'","''")}%' OR Lop LIKE '%{search.Replace("'","''")}%'";
+                        var sql = $"SELECT COUNT(*) FROM SinhVien {where}";
+                        return DatabaseHelper.ExecuteScalarInt(sql);
+                    },
+                    10,
+                    btn_dautrang, btn_tang1, btn_giam1, btn_cuoitrang, label11
+                );
+                _pager.Initialize();
             }
             catch (Exception ex)
             {
@@ -155,84 +166,10 @@ namespace WindowsFormsApp1
 
         private void Btn_timkiem_Click(object sender, EventArgs e)
         {
-            _currentSearch = input_timkiem.Text.Trim();
-            _currentPage = 1;
-            LoadStudentsPage(_currentPage);
+            if (_pager != null) _pager.Refresh();
         }
 
-        private void Btn_dautrang_Click(object sender, EventArgs e)
-        {
-            _currentPage = 1;
-            LoadStudentsPage(_currentPage);
-        }
-
-        private void Btn_tang1_Click(object sender, EventArgs e)
-        {
-            if (_currentPage > 1)
-            {
-                _currentPage--;
-                LoadStudentsPage(_currentPage);
-            }
-        }
-
-        private void Btn_giam1_Click(object sender, EventArgs e)
-        {
-            if (_currentPage < _totalPages)
-            {
-                _currentPage++;
-                LoadStudentsPage(_currentPage);
-            }
-        }
-
-        private void Btn_cuoitrang_Click(object sender, EventArgs e)
-        {
-            _currentPage = _totalPages > 0 ? _totalPages : 1;
-            LoadStudentsPage(_currentPage);
-        }
-
-        private void LoadStudentsPage(int page)
-        {
-            try
-            {
-                string where = "";
-                if (!string.IsNullOrEmpty(_currentSearch))
-                {
-                    var s = _currentSearch.Replace("'", "''");
-                    where = $"WHERE MaSV LIKE '%{s}%' OR HoTen LIKE '%{s}%' OR Lop LIKE '%{s}%'";
-                }
-
-                var countSql = $"SELECT COUNT(*) FROM SinhVien {where}";
-                _totalRows = DatabaseHelper.ExecuteScalarInt(countSql);
-                _totalPages = (_totalRows + _pageSize - 1) / _pageSize;
-                if (_totalPages == 0) _totalPages = 1;
-
-                if (page < 1) page = 1;
-                if (page > _totalPages) page = _totalPages;
-                _currentPage = page;
-
-                int offset = (page - 1) * _pageSize;
-                var sql = $"SELECT MaSV, HoTen, NgaySinh, GioiTinh, Lop FROM SinhVien {where} ORDER BY MaSV OFFSET {offset} ROWS FETCH NEXT {_pageSize} ROWS ONLY";
-
-                var dt = DatabaseHelper.GetDataTable(sql);
-                listView1.Items.Clear();
-                foreach (System.Data.DataRow r in dt.Rows)
-                {
-                    var lvi = new ListViewItem(Convert.ToString(r["MaSV"]));
-                    lvi.SubItems.Add(Convert.ToString(r["HoTen"]));
-                    var ngay = r["NgaySinh"] == DBNull.Value ? "" : Convert.ToDateTime(r["NgaySinh"]).ToString("yyyy-MM-dd");
-                    lvi.SubItems.Add(ngay);
-                    lvi.SubItems.Add(Convert.ToString(r["GioiTinh"]));
-                    lvi.SubItems.Add(Convert.ToString(r["Lop"]));
-                    listView1.Items.Add(lvi);
-                }
-
-                label11.Text = $"Trang {_currentPage}/{_totalPages} | Tổng: {_totalRows} bản ghi";
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi tải danh sách sinh viên:\n" + ex.ToString());
-            }
-        }
+        // paging handled by PagingManager
 
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
@@ -259,7 +196,35 @@ namespace WindowsFormsApp1
 
         private void listView1_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-
+            try
+            {
+                if (listView1.SelectedItems.Count == 0) return;
+                var item = listView1.SelectedItems[0];
+                // SubItems: 0=MaSV,1=HoTen,2=NgaySinh,3=GioiTinh,4=Lop
+                ma_sv.Text = item.SubItems.Count > 0 ? item.SubItems[0].Text : string.Empty;
+                ho_ten.Text = item.SubItems.Count > 1 ? item.SubItems[1].Text : string.Empty;
+                if (item.SubItems.Count > 2 && DateTime.TryParse(item.SubItems[2].Text, out var dt))
+                    ngay_sinh.Value = dt;
+                gioi_tinh.Text = item.SubItems.Count > 3 ? item.SubItems[3].Text : string.Empty;
+                var lopValue = item.SubItems.Count > 4 ? item.SubItems[4].Text : string.Empty;
+                try
+                {
+                    if (lop.Items.Count > 0)
+                    {
+                        lop.SelectedValue = lopValue;
+                        if (lop.SelectedIndex == -1) lop.Text = lopValue;
+                    }
+                    else
+                    {
+                        lop.Text = lopValue;
+                    }
+                }
+                catch { lop.Text = lopValue; }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi chọn sinh viên ở HOME:\n" + ex.ToString());
+            }
         }
     }
 }

@@ -24,6 +24,7 @@ namespace WindowsFormsApp1
         {
             InitializeComponent();
             this.Load += ucQuanlySv_Load;
+            this.listView1.SelectedIndexChanged += ListView1_SelectedIndexChanged;
             this.them.Click += Them_Click;
         }
 
@@ -180,6 +181,40 @@ namespace WindowsFormsApp1
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi tải dữ liệu phân trang:\n" + ex.ToString());
+            }
+        }
+
+        private void ListView1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (listView1.SelectedItems.Count == 0) return;
+                var item = listView1.SelectedItems[0];
+                // SubItems: 0=MaSV,1=HoTen,2=NgaySinh,3=GioiTinh,4=Lop
+                ma_sv.Text = item.SubItems.Count > 0 ? item.SubItems[0].Text : string.Empty;
+                ho_ten.Text = item.SubItems.Count > 1 ? item.SubItems[1].Text : string.Empty;
+                if (item.SubItems.Count > 2 && DateTime.TryParse(item.SubItems[2].Text, out var dt))
+                    ngay_sinh.Value = dt;
+                gioi_tinh.Text = item.SubItems.Count > 3 ? item.SubItems[3].Text : string.Empty;
+                var lopValue = item.SubItems.Count > 4 ? item.SubItems[4].Text : string.Empty;
+                try
+                {
+                    if (lop.Items.Count > 0)
+                    {
+                        lop.SelectedValue = lopValue;
+                        // if not selected, set text
+                        if (lop.SelectedIndex == -1) lop.Text = lopValue;
+                    }
+                    else
+                    {
+                        lop.Text = lopValue;
+                    }
+                }
+                catch { lop.Text = lopValue; }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi chọn sinh viên:\n" + ex.ToString());
             }
         }
     }

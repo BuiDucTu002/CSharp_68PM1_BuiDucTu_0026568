@@ -162,6 +162,7 @@
     <Compile Include="HOME_quanlysv.Designer.cs">
       <DependentUpon>HOME_quanlysv.cs</DependentUpon>
     </Compile>
+    <Compile Include="PagingManager.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ucQuanlylop.cs">

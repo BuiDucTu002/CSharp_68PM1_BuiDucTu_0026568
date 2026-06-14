@@ -12,14 +12,7 @@ namespace WindowsFormsApp1
 {
     public partial class ucQuanlylop : UserControl
     {
-        private int _pageSize = 10;
-        private int _currentPage = 1;
-        private int _totalRows = 0;
-        private int _totalPages = 0;
-        private Button _btnPrev;
-        private Button _btnNext;
-        private Label _lblPage;
-        private string _currentSearch = string.Empty;
+        private PagingManager _pager;
         public ucQuanlylop()
         {
             InitializeComponent();
@@ -28,6 +21,7 @@ namespace WindowsFormsApp1
             // wire add button (panel2) and add button in panel4 if present
             try { this.button4.Click += Them_Click; } catch { }
             try { this.them.Click += Them_Click; } catch { }
+            this.listView1.SelectedIndexChanged += ListView1_SelectedIndexChanged;
         }
 
         private void listView1_SelectedIndexChanged(object sender, EventArgs e)
@@ -62,7 +56,7 @@ namespace WindowsFormsApp1
                 if (rows > 0)
                 {
                     MessageBox.Show("Thêm lớp học thành công.");
-                    LoadClassesPage(_currentPage);
+                    _pager?.Refresh();
                 }
                 else
                 {
@@ -86,8 +80,29 @@ namespace WindowsFormsApp1
                 listView1.Columns.Add("Mã lớp", 100);
                 listView1.Columns.Add("Tên lớp", 180);
                 listView1.Columns.Add("Ghi chú", 200);
-                SetupPagingControls();
-                LoadClassesPage(_currentPage);
+
+                // Setup paging manager for Lop
+                _pager = new PagingManager(
+                    listView1,
+                    input_timkiem,
+                    panel1,
+                    // dataQuery: (search, offset, pageSize)
+                    (search, offset, pageSize) =>
+                    {
+                        string where = string.IsNullOrEmpty(search) ? "" : $"WHERE MaLop LIKE '%{search.Replace("'","''")}%' OR TenLop LIKE '%{search.Replace("'","''")}%'";
+                        var sql = $"SELECT Id, MaLop, TenLop, GhiChu FROM Lop {where} ORDER BY Id OFFSET {offset} ROWS FETCH NEXT {pageSize} ROWS ONLY";
+                        return DatabaseHelper.GetDataTable(sql);
+                    },
+                    // countQuery
+                    (search) =>
+                    {
+                        string where = string.IsNullOrEmpty(search) ? "" : $"WHERE MaLop LIKE '%{search.Replace("'","''")}%' OR TenLop LIKE '%{search.Replace("'","''")}%'";
+                        var sql = $"SELECT COUNT(*) FROM Lop {where}";
+                        return DatabaseHelper.ExecuteScalarInt(sql);
+                    },
+                    10
+                );
+                _pager.Initialize();
             }
             catch (Exception ex)
             {
@@ -98,68 +113,27 @@ namespace WindowsFormsApp1
 
         private void btn_timkiem_Click(object sender, EventArgs e)
         {
-            _currentSearch = input_timkiem.Text.Trim();
-            _currentPage = 1;
-            LoadClassesPage(_currentPage);
+            if (_pager != null)
+                _pager.Refresh();
         }
 
-        private void SetupPagingControls()
-        {
-            if (_btnPrev != null) return;
-            _btnPrev = new Button { Text = "<<", Width = 40 };
-            _btnNext = new Button { Text = ">>", Width = 40 };
-            _lblPage = new Label { AutoSize = true };
-            _btnPrev.Click += (s, e) => { if (_currentPage > 1) { _currentPage--; LoadClassesPage(_currentPage); } };
-            _btnNext.Click += (s, e) => { if (_currentPage < _totalPages) { _currentPage++; LoadClassesPage(_currentPage); } };
-            int y = listView1.Bottom + 5;
-            _btnPrev.Location = new Point(listView1.Left, y);
-            _lblPage.Location = new Point(listView1.Left + 50, y + 6);
-            _btnNext.Location = new Point(listView1.Left + 150, y);
-            panel1.Controls.Add(_btnPrev);
-            panel1.Controls.Add(_lblPage);
-            panel1.Controls.Add(_btnNext);
-        }
+        // paging is handled by PagingManager now
 
-        private void LoadClassesPage(int page)
+        private void ListView1_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
             {
-                string where = "";
-                if (!string.IsNullOrEmpty(_currentSearch))
-                {
-                    var s = _currentSearch.Replace("'", "''");
-                    where = $"WHERE MaLop LIKE '%{s}%' OR TenLop LIKE '%{s}%'";
-                }
-
-                var countSql = $"SELECT COUNT(*) FROM Lop {where}";
-                _totalRows = DatabaseHelper.ExecuteScalarInt(countSql);
-                _totalPages = (_totalRows + _pageSize - 1) / _pageSize;
-                if (_totalPages == 0) _totalPages = 1;
-                if (page < 1) page = 1;
-                if (page > _totalPages) page = _totalPages;
-                _currentPage = page;
-
-                int offset = (page - 1) * _pageSize;
-                var sql = $"SELECT Id, MaLop, TenLop, GhiChu FROM Lop {where} ORDER BY Id OFFSET {offset} ROWS FETCH NEXT {_pageSize} ROWS ONLY";
-
-                var dt = DatabaseHelper.GetDataTable(sql);
-                listView1.Items.Clear();
-                foreach (System.Data.DataRow r in dt.Rows)
-                {
-                    var lvi = new ListViewItem(Convert.ToString(r["Id"]));
-                    lvi.SubItems.Add(Convert.ToString(r["MaLop"]));
-                    lvi.SubItems.Add(Convert.ToString(r["TenLop"]));
-                    lvi.SubItems.Add(Convert.ToString(r["GhiChu"]));
-                    listView1.Items.Add(lvi);
-                }
-
-                _lblPage.Text = $"Trang {_currentPage} / {_totalPages} (Tổng: {_totalRows})";
-                _btnPrev.Enabled = _currentPage > 1;
-                _btnNext.Enabled = _currentPage < _totalPages;
+                if (listView1.SelectedItems.Count == 0) return;
+                var item = listView1.SelectedItems[0];
+                // SubItems: 0=Id,1=MaLop,2=TenLop,3=GhiChu
+                textBox4.Text = item.SubItems.Count > 0 ? item.SubItems[0].Text : string.Empty; // ID field (if used)
+                textBox3.Text = item.SubItems.Count > 1 ? item.SubItems[1].Text : string.Empty; // MaLop
+                textBox1.Text = item.SubItems.Count > 2 ? item.SubItems[2].Text : string.Empty; // TenLop
+                textBox2.Text = item.SubItems.Count > 3 ? item.SubItems[3].Text : string.Empty; // GhiChu
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi tải dữ liệu lớp phân trang:\n" + ex.ToString());
+                MessageBox.Show("Lỗi khi chọn lớp học:\n" + ex.ToString());
             }
         }
     }
