@@ -31,6 +31,8 @@ namespace WindowsFormsApp1
             this.Load += HOME_quanlysv_Load;
             this.btn_timkiem.Click += Btn_timkiem_Click;
             // wire existing paging buttons into pager in Load
+            this.xoa.Click += Xoa_Click;
+            this.lam_moi.Click += Lam_moi_Click;
             this.sua.Click += Sua_Click;
             this.lam_moi.Click += Lam_moi_Click;
         }
@@ -230,6 +232,41 @@ namespace WindowsFormsApp1
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi chọn sinh viên ở HOME:\n" + ex.ToString());
+            }
+        }
+
+        private void Xoa_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (listView1.SelectedItems.Count == 0)
+                {
+                    MessageBox.Show("Vui lòng chọn một sinh viên để xóa.");
+                    return;
+                }
+
+                var ma = listView1.SelectedItems[0].SubItems[0].Text;
+                var dr = MessageBox.Show($"Bạn có chắc muốn xóa sinh viên {ma}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (dr != DialogResult.Yes) return;
+
+                var sql = "DELETE FROM SinhVien WHERE MaSV=@MaSV";
+                var pars = new System.Collections.Generic.Dictionary<string, object> { { "@MaSV", ma } };
+                var rows = DatabaseHelper.ExecuteNonQuery(sql, pars);
+                if (rows > 0)
+                {
+                    MessageBox.Show("Xóa sinh viên thành công.");
+                    _pager?.Refresh();
+                    // reset form
+                    Lam_moi_Click(null, EventArgs.Empty);
+                }
+                else
+                {
+                    MessageBox.Show("Xóa thất bại.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi xóa sinh viên ở HOME:\n" + ex.ToString());
             }
         }
 

@@ -26,6 +26,7 @@ namespace WindowsFormsApp1
             this.Load += ucQuanlySv_Load;
             this.listView1.SelectedIndexChanged += ListView1_SelectedIndexChanged;
             this.them.Click += Them_Click;
+            this.xoa.Click += Xoa_Click;
             this.sua.Click += Sua_Click;
             this.lam_moi.Click += Lam_moi_Click;
         }
@@ -281,6 +282,42 @@ namespace WindowsFormsApp1
                 sua.Enabled = false;
             }
             catch { }
+        }
+
+        private void Xoa_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (listView1.SelectedItems.Count == 0)
+                {
+                    MessageBox.Show("Vui lòng chọn một sinh viên để xóa.");
+                    return;
+                }
+
+                var ma = listView1.SelectedItems[0].SubItems[0].Text;
+                var dr = MessageBox.Show($"Bạn có chắc muốn xóa sinh viên {ma}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (dr != DialogResult.Yes) return;
+
+                var sql = "DELETE FROM SinhVien WHERE MaSV=@MaSV";
+                var pars = new System.Collections.Generic.Dictionary<string, object> { { "@MaSV", ma } };
+                var rows = DatabaseHelper.ExecuteNonQuery(sql, pars);
+                if (rows > 0)
+                {
+                    MessageBox.Show("Xóa sinh viên thành công.");
+                    // refresh
+                    LoadStudentsPage(_currentPage);
+                    // reset form
+                    Lam_moi_Click(null, EventArgs.Empty);
+                }
+                else
+                {
+                    MessageBox.Show("Xóa thất bại.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi xóa sinh viên:\n" + ex.ToString());
+            }
         }
     }
 }
